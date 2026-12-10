@@ -86,6 +86,12 @@ CHALLENGE_MARKERS = (
     "attention required",
 )
 
+RANK_FONT_CANDIDATES = (
+    str(ROOT / "assets" / "DejaVuSans.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+)
+
 FONT_CANDIDATES = (
     str(ROOT / "assets" / "DejaVuSans-Bold.ttf"),
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -99,6 +105,7 @@ FONT_CANDIDATES = (
 HTTP = requests.Session()
 HTTP.headers.update({"User-Agent": USER_AGENT})
 FONT_CACHE: dict[int, ImageFont.FreeTypeFont] = {}
+RANK_FONT_CACHE: dict[int, ImageFont.FreeTypeFont] = {}
 
 FA_CACHE: dict[str, Any] | None = None
 FA_DIRTY = False
@@ -149,6 +156,20 @@ def get_font(size: int) -> ImageFont.FreeTypeFont:
             return font
     font = ImageFont.load_default(size=size)
     FONT_CACHE[size] = font
+    return font
+
+
+def get_rank_font(size: int) -> ImageFont.FreeTypeFont:
+    """Fuente regular y ligera para el número del puesto."""
+    if size in RANK_FONT_CACHE:
+        return RANK_FONT_CACHE[size]
+    for candidate in RANK_FONT_CANDIDATES:
+        if Path(candidate).exists():
+            font = ImageFont.truetype(candidate, size)
+            RANK_FONT_CACHE[size] = font
+            return font
+    font = get_font(size)
+    RANK_FONT_CACHE[size] = font
     return font
 
 
@@ -766,23 +787,22 @@ def placeholder_image(title: str, platform: dict[str, str]) -> Image.Image:
     for line in lines:
         draw.text((36, y), line, font=title_font, fill=(255, 255, 255))
         y += line_height
-    draw.rectangle([36, 792, 210, 799], fill=platform["accent"])
     return image
 
 
 def draw_filmaffinity_badge(image: Image.Image, rating: float) -> None:
     draw = ImageDraw.Draw(image, "RGBA")
     text = f"FA {rating:.1f}".replace(".", ",")
-    font = get_font(26)
+    font = get_font(32)
     box = draw.textbbox((0, 0), text, font=font)
-    pad_x, pad_y = 12, 8
-    star_radius = 9
-    gap = 7
+    pad_x, pad_y = 15, 10
+    star_radius = 11
+    gap = 9
     text_width = box[2] - box[0]
     width = pad_x * 2 + star_radius * 2 + gap + text_width
     height = max(box[3] - box[1], star_radius * 2) + pad_y * 2
-    x = image.width - 24 - width
-    y = image.height - 24 - height
+    x = (image.width - width) // 2
+    y = image.height - 22 - height
     draw.rounded_rectangle(
         [x, y, x + width, y + height],
         radius=10,
@@ -834,19 +854,19 @@ def make_poster(
 
     number = str(rank)
     font_size = 220 if rank < 10 else 180
-    # Perfil hueco: 7 px de borde negro exterior y 8 px de perfil blanco.
-    black_edge = 15
-    white_edge = 8
+    # Contorno hueco fino: negro discreto alrededor y un perfil blanco ligero.
+    black_edge = 6
+    white_edge = 3
     measure = ImageDraw.Draw(image)
 
     while font_size > 70:
-        font = get_font(font_size)
+        font = get_rank_font(font_size)
         box = measure.textbbox((0, 0), number, font=font)
         if box[2] - box[0] + black_edge * 2 <= 280:
             break
         font_size -= 10
 
-    font = get_font(font_size)
+    font = get_rank_font(font_size)
     box = measure.textbbox((0, 0), number, font=font)
     x = 34 + black_edge - box[0]
     y = 24 + black_edge - box[1]
@@ -878,13 +898,6 @@ def make_poster(
     layer.putalpha(ImageChops.subtract(layer.getchannel("A"), glyph_mask))
     image = Image.alpha_composite(image.convert("RGBA"), layer).convert("RGB")
 
-    draw = ImageDraw.Draw(image, "RGBA")
-    bar_y = y + box[3] + black_edge + 26
-    draw.rounded_rectangle(
-        [34, bar_y, 34 + min(120, width), bar_y + 9],
-        radius=4,
-        fill=platform["accent"],
-    )
     if fa_rating is not None:
         draw_filmaffinity_badge(image, fa_rating)
 
