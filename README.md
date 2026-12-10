@@ -1,0 +1,72 @@
+# Top 10 España · FlixPatrol
+
+Addon estático para Stremio/Nuvio con el Top 10 de España de:
+
+- Netflix
+- Prime Video
+- Disney+
+- Apple TV+
+- HBO Max
+- SkyShowtime
+
+Son 12 filas: películas y series de cada plataforma. El orden es el de
+FlixPatrol y las carátulas llevan el número del puesto impreso en la imagen.
+
+## URL del addon
+
+Una vez desplegado:
+
+```
+https://projectos-git.github.io/top10-es/manifest.json
+```
+
+Añade esa URL en Nuvio como addon. No requiere cuenta, servidor propio ni
+tener el PC encendido.
+
+## Cómo funciona
+
+GitHub Actions ejecuta `generate.py` cada 3 horas:
+
+1. Entra en FlixPatrol España con un navegador real (FlareSolverr) para pasar
+   Cloudflare.
+2. Extrae las 12 listas (6 plataformas × películas/series).
+3. Busca cada título en TMDB en español para obtener sinopsis, año, géneros,
+   nota y póster.
+4. Descarga el póster, lo recorta a 600×900 y le imprime el número del puesto.
+5. Publica el manifiesto, los catálogos y las imágenes en GitHub Pages.
+
+Si FlixPatrol falla, el workflow termina con error y **no reemplaza** la última
+versión publicada. El addon sigue mostrando los últimos datos buenos.
+
+## Estado
+
+```
+https://projectos-git.github.io/top10-es/status.json
+```
+
+Incluye la hora de la última actualización, el número de títulos por catálogo y
+los avisos de títulos que no se pudieron emparejar con TMDB.
+
+## Configuración del repositorio
+
+- Secreto `TMDB_API_KEY`: clave v3 de TMDB. Es obligatoria.
+- Pages: el workflow intenta activarlo automáticamente. Si falla, en
+  **Settings → Pages → Build and deployment → Source** elige
+  **GitHub Actions**.
+- El token de GitHub solo se usa para subir el código; el workflow usa el
+  `GITHUB_TOKEN` interno para publicar en Pages.
+
+## Atribución
+
+- Rankings: [FlixPatrol](https://flixpatrol.com/). Este proyecto no está
+  afiliado a FlixPatrol.
+- Metadatos e imágenes: [TMDB](https://www.themoviedb.org/). Este producto usa
+  la API de TMDB pero no está avalado ni certificado por TMDB.
+- Carátulas numeradas generadas con Pillow.
+- Tipografía [DejaVu Sans Bold](https://dejavu-fonts.github.io/), incluida en
+  `assets/` bajo su licencia (ver `assets/LICENSE`).
+
+## Aviso
+
+Es un proyecto personal para ver el Top 10 en Nuvio. Los rankings y las
+carátulas pertenecen a sus respectivos titulares.
