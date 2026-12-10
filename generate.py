@@ -1008,7 +1008,7 @@ def build_catalog(
         {
             "type": kind,
             "id": catalog_id,
-            "name": f"{platform['name']} · {label}",
+            "name": f"{platform['name']} · Top 10",
         }
     )
     status_catalogs[catalog_id] = {
