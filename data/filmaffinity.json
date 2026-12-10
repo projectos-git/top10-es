@@ -1194,5 +1194,125 @@
     "url": null,
     "matched_title": null,
     "matched_year": null
+  },
+  "tt7888964": {
+    "title": "Nadie",
+    "year": "2021",
+    "kind": "movie",
+    "checked_at": 1796921750,
+    "rating": 6.5,
+    "url": "https://www.filmaffinity.com/es/film907561.html",
+    "matched_title": "Nadie",
+    "matched_year": 2021
+  },
+  "tt4589218": {
+    "title": "Five Nights at Freddy's",
+    "year": "2023",
+    "kind": "movie",
+    "checked_at": 1796921754,
+    "rating": 4.6,
+    "url": "https://www.filmaffinity.com/es/film166270.html",
+    "matched_title": "Five Nights at Freddy's",
+    "matched_year": 2023
+  },
+  "tt43610460": {
+    "title": "Gabby's Dollhouse: Makers and Bakers Holiday",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1796921758,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt38681839": {
+    "title": "Motín",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1796921764,
+    "rating": 5.2,
+    "url": "https://www.filmaffinity.com/es/film399407.html",
+    "matched_title": "El motín",
+    "matched_year": 2026
+  },
+  "tt0304141": {
+    "title": "Harry Potter y el prisionero de Azkaban",
+    "year": "2004",
+    "kind": "movie",
+    "checked_at": 1796921770,
+    "rating": 6.9,
+    "url": "https://www.filmaffinity.com/es/film832057.html",
+    "matched_title": "Harry Potter y el prisionero de Azkaban",
+    "matched_year": 2004
+  },
+  "tt7488036": {
+    "title": "La fuente de los deseos",
+    "year": "2017",
+    "kind": "movie",
+    "checked_at": 1796921773,
+    "rating": 3.5,
+    "url": "https://www.filmaffinity.com/es/film999631.html",
+    "matched_title": "La fuente de los deseos",
+    "matched_year": 2017
+  },
+  "tt27792190": {
+    "title": "Maxton Hall: Un mundo entre nosotros",
+    "year": "2024",
+    "kind": "series",
+    "checked_at": 1796921777,
+    "rating": 6.1,
+    "url": "https://www.filmaffinity.com/es/film249949.html",
+    "matched_title": "Maxton Hall: Un mundo entre nosotros",
+    "matched_year": 2024
+  },
+  "tt4154756": {
+    "title": "Vengadores: Infinity War",
+    "year": "2018",
+    "kind": "movie",
+    "checked_at": 1796921784,
+    "rating": 7.5,
+    "url": "https://www.filmaffinity.com/es/film827414.html",
+    "matched_title": "Vengadores: Infinity War",
+    "matched_year": 2018
+  },
+  "tt10676052": {
+    "title": "Los Cuatro Fantásticos: Primeros pasos",
+    "year": "2025",
+    "kind": "movie",
+    "checked_at": 1796921787,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt11691774": {
+    "title": "Solo asesinatos en el edificio",
+    "year": "2021",
+    "kind": "series",
+    "checked_at": 1796921792,
+    "rating": 6.8,
+    "url": "https://www.filmaffinity.com/es/film895692.html",
+    "matched_title": "Solo asesinatos en el edificio",
+    "matched_year": 2021
+  },
+  "tt13875494": {
+    "title": "Tracker",
+    "year": "2024",
+    "kind": "series",
+    "checked_at": 1796921795,
+    "rating": 5.4,
+    "url": "https://www.filmaffinity.com/es/film939689.html",
+    "matched_title": "Tracker",
+    "matched_year": 2024
+  },
+  "tt39395275": {
+    "title": "Dragon Ball Super: Beerus",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1796921799,
+    "rating": 7.2,
+    "url": "https://www.filmaffinity.com/es/film531334.html",
+    "matched_title": "Dragon Ball Super: Beerus",
+    "matched_year": 2026
   }
 }
