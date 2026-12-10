@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import io
 import json
+import math
 import os
 import re
 import shutil
@@ -55,6 +56,13 @@ TMDB_BASE = "https://api.themoviedb.org/3"
 TMDB_IMG = "https://image.tmdb.org/t/p/w600_and_h900_bestv2"
 TMDB_BACKDROP = "https://image.tmdb.org/t/p/w1280"
 
+FILMAFFINITY_SEARCH = "https://www.filmaffinity.com/es/search.php"
+FILMAFFINITY_CACHE_FILE = ROOT / "data" / "filmaffinity.json"
+FILMAFFINITY_TTL = 14 * 24 * 3600
+FILMAFFINITY_MISS_TTL = 3 * 24 * 3600
+FILMAFFINITY_MAX_FETCHES = 12
+FILMAFFINITY_DELAY = 2.5
+
 PLATFORMS: list[dict[str, str]] = [
     {"key": "netflix", "name": "Netflix", "slug": "netflix", "accent": "#E50914"},
     {"key": "prime-video", "name": "Prime Video", "slug": "amazon-prime", "accent": "#00A8E1"},
@@ -91,6 +99,13 @@ FONT_CANDIDATES = (
 HTTP = requests.Session()
 HTTP.headers.update({"User-Agent": USER_AGENT})
 FONT_CACHE: dict[int, ImageFont.FreeTypeFont] = {}
+
+FA_CACHE: dict[str, Any] | None = None
+FA_DIRTY = False
+FA_FETCHES = 0
+FA_BLOCKED = False
+FA_RATED = 0
+FA_TOTAL = 0
 
 
 def log(message: str) -> None:
@@ -135,6 +150,224 @@ def get_font(size: int) -> ImageFont.FreeTypeFont:
     font = ImageFont.load_default(size=size)
     FONT_CACHE[size] = font
     return font
+
+
+# ---------------------------------------------------------------------------
+# FilmAffinity
+# ---------------------------------------------------------------------------
+
+
+def load_filmaffinity_cache() -> dict[str, Any]:
+    global FA_CACHE
+    if FA_CACHE is None:
+        try:
+            data = json.loads(FILMAFFINITY_CACHE_FILE.read_text(encoding="utf-8"))
+            FA_CACHE = data if isinstance(data, dict) else {}
+        except (OSError, json.JSONDecodeError):
+            FA_CACHE = {}
+    return FA_CACHE
+
+
+def save_filmaffinity_cache() -> None:
+    global FA_DIRTY
+    if FA_CACHE is not None and FA_DIRTY:
+        write_json(FILMAFFINITY_CACHE_FILE, FA_CACHE)
+        FA_DIRTY = False
+
+
+def filmaffinity_key(item_id: str, title: str, year: str, kind: str) -> str:
+    if item_id.startswith("tt"):
+        return item_id
+    return f"{kind}:{normalize(title)}:{year}"
+
+
+def fa_parse_rating(text: str) -> float | None:
+    match = re.search(r"(\d[,.]\d)", text or "")
+    if not match:
+        return None
+    try:
+        return float(match.group(1).replace(",", "."))
+    except ValueError:
+        return None
+
+
+def fa_parse_year(text: str) -> int | None:
+    match = re.search(r"\((\d{4})\)", text or "")
+    if match:
+        return int(match.group(1))
+    match = re.search(r"\b(\d{4})\b", text or "")
+    return int(match.group(1)) if match else None
+
+
+def fa_title_score(candidate: str, target: str) -> int:
+    left = normalize(candidate)
+    right = normalize(target)
+    if not left or not right:
+        return 0
+    if left == right:
+        return 100
+    if right in left or left in right:
+        return 75
+    left_tokens = set(left.split())
+    right_tokens = set(right.split())
+    if left_tokens and right_tokens:
+        overlap = len(left_tokens & right_tokens) / max(1, len(right_tokens))
+        if overlap >= 0.8:
+            return 60
+    return 0
+
+
+def fa_year_score(candidate_year: int | None, target_year: int | None) -> int:
+    if candidate_year is None or target_year is None:
+        return 0
+    if candidate_year == target_year:
+        return 40
+    if abs(candidate_year - target_year) <= 1:
+        return 20
+    return -40
+
+
+def fetch_filmaffinity(title: str, year: str, kind: str) -> dict[str, Any] | None:
+    global FA_BLOCKED
+    if FA_BLOCKED:
+        return None
+    target_year = int(year) if year and year.isdigit() else None
+    queries = [title]
+    if year:
+        queries.append(f"{title} {year}")
+
+    for query in queries:
+        try:
+            response = HTTP.get(
+                FILMAFFINITY_SEARCH,
+                params={"stext": query},
+                timeout=35,
+            )
+        except requests.RequestException as exc:
+            log(f"    FilmAffinity: {exc}")
+            return None
+        if response.status_code in (403, 429):
+            log("    FilmAffinity: límite de peticiones; se reintentará otro día")
+            FA_BLOCKED = True
+            return None
+        if response.status_code != 200:
+            log(f"    FilmAffinity: HTTP {response.status_code}")
+            return None
+
+        soup = BeautifulSoup(response.text, "html.parser")
+        page_title = soup.title.get_text(" ", strip=True) if soup.title else ""
+        if "demasiadas peticiones" in page_title.lower() or "too many requests" in page_title.lower():
+            log("    FilmAffinity: bloqueo temporal; se reintentará otro día")
+            FA_BLOCKED = True
+            return None
+        if re.search(r"/film\d+\.html", response.url):
+            short_title = re.split(r"\s*\(", page_title, maxsplit=1)[0].strip()
+            page_year = fa_parse_year(page_title)
+            rating_el = soup.select_one("#movie-rat-avg") or soup.select_one("[itemprop='ratingValue']")
+            rating = fa_parse_rating(rating_el.get_text(" ", strip=True)) if rating_el else None
+            title_score = fa_title_score(short_title, title)
+            year_score = fa_year_score(page_year, target_year)
+            season_page = re.search(r"\bT\d{1,2}\b", short_title) is not None
+            if (
+                rating is not None
+                and title_score >= 75
+                and not (kind == "movie" and season_page)
+                and (
+                    page_year is None
+                    or target_year is None
+                    or abs(page_year - target_year) <= 1
+                )
+            ):
+                return {
+                    "rating": rating,
+                    "url": response.url,
+                    "matched_title": short_title,
+                    "matched_year": page_year,
+                    "score": title_score + year_score,
+                    "query": query,
+                }
+            continue
+
+        best: dict[str, Any] | None = None
+        for card in soup.select(".movie-card"):
+            title_link = card.select_one(".mc-title a")
+            if title_link:
+                card_title = title_link.get_text(" ", strip=True)
+            else:
+                title_el = card.select_one(".mc-title")
+                card_title = title_el.get_text(" ", strip=True) if title_el else ""
+            year_el = card.select_one(".mc-year")
+            card_year = (
+                fa_parse_year(year_el.get_text(" ", strip=True))
+                if year_el
+                else fa_parse_year(card.get_text(" ", strip=True))
+            )
+            rating_el = card.select_one(".ratings-wrap .avg")
+            rating = fa_parse_rating(rating_el.get_text(" ", strip=True)) if rating_el else None
+            if rating is None:
+                continue
+            season_page = re.search(r"\bT\d{1,2}\b", card_title) is not None
+            if kind == "movie" and season_page:
+                continue
+            link = card.select_one("a[href*='/film']")
+            url = link.get("href") if link else None
+            title_score = fa_title_score(card_title, title)
+            score = title_score + fa_year_score(card_year, target_year)
+            if best is None or score > best["score"]:
+                best = {
+                    "rating": rating,
+                    "url": url,
+                    "matched_title": card_title,
+                    "matched_year": card_year,
+                    "score": score,
+                    "title_score": title_score,
+                    "query": query,
+                }
+        if best and best["score"] >= 100 and best["title_score"] >= 75:
+            return best
+
+    return {}
+
+
+def filmaffinity_rating(item_id: str, title: str, year: str, kind: str) -> float | None:
+    global FA_DIRTY, FA_FETCHES
+    cache = load_filmaffinity_cache()
+    key = filmaffinity_key(item_id, title, year, kind)
+    now = time.time()
+    entry = cache.get(key)
+    stale_rating = None
+    if isinstance(entry, dict):
+        checked = float(entry.get("checked_at") or 0)
+        age = now - checked
+        ttl = FILMAFFINITY_TTL if entry.get("rating") is not None else FILMAFFINITY_MISS_TTL
+        if age < ttl:
+            return entry.get("rating")
+        stale_rating = entry.get("rating")
+
+    if FA_FETCHES >= FILMAFFINITY_MAX_FETCHES or FA_BLOCKED:
+        return stale_rating
+
+    FA_FETCHES += 1
+    log(f"    FilmAffinity: {title} ({year or 's/f'})")
+    result = fetch_filmaffinity(title, year, kind)
+    if result is None:
+        return stale_rating
+
+    cache[key] = {
+        "title": title,
+        "year": year,
+        "kind": kind,
+        "checked_at": int(now),
+        "rating": result.get("rating"),
+        "url": result.get("url"),
+        "matched_title": result.get("matched_title"),
+        "matched_year": result.get("matched_year"),
+    }
+    FA_DIRTY = True
+    save_filmaffinity_cache()
+    if not FA_BLOCKED:
+        time.sleep(FILMAFFINITY_DELAY)
+    return cache[key]["rating"]
 
 
 # ---------------------------------------------------------------------------
@@ -534,12 +767,50 @@ def placeholder_image(title: str, platform: dict[str, str]) -> Image.Image:
     return image
 
 
+def draw_filmaffinity_badge(image: Image.Image, rating: float) -> None:
+    draw = ImageDraw.Draw(image, "RGBA")
+    text = f"FA {rating:.1f}".replace(".", ",")
+    font = get_font(26)
+    box = draw.textbbox((0, 0), text, font=font)
+    pad_x, pad_y = 12, 8
+    star_radius = 9
+    gap = 7
+    text_width = box[2] - box[0]
+    width = pad_x * 2 + star_radius * 2 + gap + text_width
+    height = max(box[3] - box[1], star_radius * 2) + pad_y * 2
+    x = image.width - 24 - width
+    y = image.height - 24 - height
+    draw.rounded_rectangle(
+        [x, y, x + width, y + height],
+        radius=10,
+        fill=(0, 0, 0, 190),
+        outline=(255, 255, 255, 70),
+        width=1,
+    )
+    # Estrella amarilla de valoración.
+    cx = x + pad_x + star_radius
+    cy = y + height / 2
+    points = []
+    for index in range(10):
+        angle = -math.pi / 2 + index * math.pi / 5
+        radius = star_radius if index % 2 == 0 else star_radius * 0.45
+        points.append((cx + radius * math.cos(angle), cy + radius * math.sin(angle)))
+    draw.polygon(points, fill=(255, 196, 0, 255))
+    draw.text(
+        (x + pad_x + star_radius * 2 + gap - box[0], y + pad_y - box[1]),
+        text,
+        font=font,
+        fill=(255, 255, 255, 255),
+    )
+
+
 def make_poster(
     source_url: str | None,
     rank: int,
     title: str,
     platform: dict[str, str],
     output_path: Path,
+    fa_rating: float | None = None,
 ) -> None:
     image: Image.Image | None = None
     data = download_image(source_url)
@@ -560,9 +831,9 @@ def make_poster(
 
     number = str(rank)
     font_size = 220 if rank < 10 else 180
-    # Perfil hueco: 8 px de borde negro exterior y 10 px de perfil blanco.
-    black_edge = 18
-    white_edge = 10
+    # Perfil hueco: 7 px de borde negro exterior y 8 px de perfil blanco.
+    black_edge = 15
+    white_edge = 8
     measure = ImageDraw.Draw(image)
 
     while font_size > 70:
@@ -611,6 +882,8 @@ def make_poster(
         radius=4,
         fill=platform["accent"],
     )
+    if fa_rating is not None:
+        draw_filmaffinity_badge(image, fa_rating)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     image.save(output_path, "JPEG", quality=90, optimize=True, progressive=True)
@@ -662,6 +935,7 @@ def build_catalog(
     warnings: list[dict[str, Any]],
     status_catalogs: dict[str, Any],
 ) -> None:
+    global FA_RATED, FA_TOTAL
     catalog_id = f"{platform['key']}-{kind}-es"
     catalog_path = DIST / "catalog" / kind / f"{catalog_id}.json"
     poster_dir = DIST / "posters" / catalog_id
@@ -671,6 +945,15 @@ def build_catalog(
     for entry in entries:
         rank = int(entry["rank"])
         enriched = enrich_item(entry, kind, platform)
+        fa_rating = filmaffinity_rating(
+            enriched["id"],
+            enriched["name"],
+            enriched["releaseInfo"],
+            kind,
+        )
+        FA_TOTAL += 1
+        if fa_rating is not None:
+            FA_RATED += 1
         poster_name = f"{rank:02d}.jpg"
         poster_path = poster_dir / poster_name
         make_poster(
@@ -679,6 +962,7 @@ def build_catalog(
             enriched["name"],
             platform,
             poster_path,
+            fa_rating=fa_rating,
         )
         poster_url = f"{SITE_URL}/posters/{catalog_id}/{poster_name}?v={BUILD_ID}"
 
@@ -804,6 +1088,7 @@ def main() -> int:
         "build": BUILD_ID,
         "site": SITE_URL,
         "catalogs": status_catalogs,
+        "filmaffinity": {"rated": FA_RATED, "total": FA_TOTAL},
         "warnings": warnings,
     }
 
@@ -812,6 +1097,7 @@ def main() -> int:
 
     log("")
     log(f"Catálogos: {len(manifest_catalogs)}")
+    log(f"FilmAffinity: {FA_RATED}/{FA_TOTAL} con nota")
     log(f"Avisos TMDB: {len(warnings)}")
     if warnings:
         for warning in warnings:

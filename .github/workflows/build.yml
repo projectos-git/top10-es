@@ -90,6 +90,26 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: python generate.py
 
+      # La caché evita consultar FilmAffinity en cada ejecución. Se guarda en
+      # el repositorio para que las notas sobrevivan entre builds.
+      - name: Persist FilmAffinity cache
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ ! -f data/filmaffinity.json ]; then
+            echo "No hay caché de FilmAffinity."
+            exit 0
+          fi
+          if git diff --quiet -- data/filmaffinity.json; then
+            echo "Caché sin cambios."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/filmaffinity.json
+          git commit -m "Update FilmAffinity cache [skip ci]"
+          git push
+
       - name: FlareSolverr logs
         if: failure()
         run: docker logs flaresolverr || true

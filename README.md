@@ -32,8 +32,15 @@ GitHub Actions ejecuta `generate.py` cada 3 horas:
 2. Extrae las 12 listas (6 plataformas × películas/series).
 3. Busca cada título en TMDB en español para obtener sinopsis, año, géneros,
    nota y póster.
-4. Descarga el póster, lo recorta a 600×900 y le imprime el número del puesto.
+4. Descarga el póster, lo recorta a 600×900, le imprime el número del puesto
+   y, si hay nota disponible, añade una insignia con la nota de FilmAffinity.
 5. Publica el manifiesto, los catálogos y las imágenes en GitHub Pages.
+
+La nota de FilmAffinity es opcional. Se busca por título y año, se exige una
+coincidencia alta y se guarda en `data/filmaffinity.json`. El workflow conserva
+esa caché en el repositorio y consulta como máximo 12 títulos nuevos por
+ejecución, para no saturar la web. Si FilmAffinity no responde o no encuentra
+el título, la carátula se queda sin insignia.
 
 Si FlixPatrol falla, el workflow termina con error y **no reemplaza** la última
 versión publicada. El addon sigue mostrando los últimos datos buenos.
@@ -48,8 +55,9 @@ actividad; ese commit mínimo mantiene el addon actualizándose indefinidamente.
 https://projectos-git.github.io/top10-es/status.json
 ```
 
-Incluye la hora de la última actualización, el número de títulos por catálogo y
-los avisos de títulos que no se pudieron emparejar con TMDB.
+Incluye la hora de la última actualización, el número de títulos por catálogo,
+cuántas carátulas llevan nota de FilmAffinity y los avisos de títulos que no se
+pudieron emparejar con TMDB.
 
 ## Configuración del repositorio
 
@@ -65,6 +73,8 @@ los avisos de títulos que no se pudieron emparejar con TMDB.
   afiliado a FlixPatrol.
 - Metadatos e imágenes: [TMDB](https://www.themoviedb.org/). Este producto usa
   la API de TMDB pero no está avalado ni certificado por TMDB.
+- Notas: [FilmAffinity](https://www.filmaffinity.com/es/). No tiene API pública;
+  solo se lee la nota media visible en su web, con caché y peticiones espaciadas.
 - Carátulas numeradas generadas con Pillow.
 - Tipografía [DejaVu Sans Bold](https://dejavu-fonts.github.io/), incluida en
   `assets/` bajo su licencia (ver `assets/LICENSE`).
