@@ -561,37 +561,50 @@ def make_poster(
     draw = ImageDraw.Draw(image, "RGBA")
     number = str(rank)
     font_size = 220 if rank < 10 else 180
-    stroke = 10
+    # Número hueco: doble perfil, negro por fuera y blanco por dentro.
+    outer_stroke = 20
+    inner_stroke = 11
 
     while font_size > 70:
         font = get_font(font_size)
-        box = draw.textbbox((0, 0), number, font=font, stroke_width=stroke)
+        box = draw.textbbox((0, 0), number, font=font, stroke_width=outer_stroke)
         if box[2] - box[0] <= 280:
             break
         font_size -= 10
 
     font = get_font(font_size)
-    box = draw.textbbox((0, 0), number, font=font, stroke_width=stroke)
+    box = draw.textbbox((0, 0), number, font=font, stroke_width=outer_stroke)
     x = 34 - box[0]
     y = 24 - box[1]
     width = box[2] - box[0]
     height = box[3] - box[1]
 
+    # Sombra suave para despegar el perfil de fondos claros.
     draw.text(
         (x + 5, y + 5),
         number,
         font=font,
-        fill=(0, 0, 0, 160),
-        stroke_width=stroke + 2,
-        stroke_fill=(0, 0, 0, 160),
+        fill=(0, 0, 0, 0),
+        stroke_width=outer_stroke + 4,
+        stroke_fill=(0, 0, 0, 150),
     )
+    # Perfil exterior negro.
     draw.text(
         (x, y),
         number,
         font=font,
-        fill=(255, 255, 255, 255),
-        stroke_width=stroke,
+        fill=(0, 0, 0, 0),
+        stroke_width=outer_stroke,
         stroke_fill=(0, 0, 0, 255),
+    )
+    # Perfil interior blanco.
+    draw.text(
+        (x, y),
+        number,
+        font=font,
+        fill=(0, 0, 0, 0),
+        stroke_width=inner_stroke,
+        stroke_fill=(255, 255, 255, 255),
     )
     bar_y = y + height + 26
     draw.rounded_rectangle(
