@@ -311,7 +311,16 @@ def score_candidate(candidate: dict[str, Any], title: str, year: int | None, kin
     target = normalize(title)
     score = 0.0
 
+    segments = [segment.strip() for segment in re.split(r"[:–—]", title) if segment.strip()]
+    last_segment = normalize(segments[-1]) if len(segments) > 1 else ""
+    original_names = {
+        normalize(candidate.get("original_title") or candidate.get("original_name"))
+    }
+
     if target in normalized_names:
+        score += 100.0
+    elif last_segment and len(last_segment) >= 4 and last_segment in original_names:
+        # "The Divergent Series: Allegiant" -> el título original es "Allegiant".
         score += 100.0
     else:
         target_tokens = set(target.split())
@@ -343,10 +352,12 @@ def search_tmdb(title: str, kind: str, slug: str) -> tuple[dict[str, Any] | None
     year = year_from_slug(slug)
     path = "/search/movie" if kind == "movie" else "/search/tv"
     cleaned = re.sub(r"\s*\((?:19|20)\d{2}\)\s*$", "", title).strip() or title
-    short = re.split(r"\s*[:–—]\s*", cleaned, maxsplit=1)[0].strip()
+    segments = [segment.strip() for segment in re.split(r"\s*[:–—]\s*", cleaned) if segment.strip()]
     queries = [cleaned]
-    if short and normalize(short) != normalize(cleaned):
-        queries.append(short)
+    if len(segments) > 1:
+        for extra in (segments[0], segments[-1]):
+            if extra and all(normalize(extra) != normalize(existing) for existing in queries):
+                queries.append(extra)
 
     candidates: dict[int, dict[str, Any]] = {}
 
