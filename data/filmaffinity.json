@@ -1184,5 +1184,15 @@
     "url": "https://www.filmaffinity.com/es/film611151.html",
     "matched_title": "Crime Scene Raw",
     "matched_year": 2026
+  },
+  "series:a perfect plan:": {
+    "title": "A perfect plan",
+    "year": "",
+    "kind": "series",
+    "checked_at": 1796900415,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
   }
 }
