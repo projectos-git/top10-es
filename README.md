@@ -38,6 +38,10 @@ GitHub Actions ejecuta `generate.py` cada 3 horas:
 Si FlixPatrol falla, el workflow termina con error y **no reemplaza** la última
 versión publicada. El addon sigue mostrando los últimos datos buenos.
 
+Un paso `Keep scheduled workflow alive` guarda un latido cada 30 días. GitHub
+desactiva los workflows programados de repos públicos tras 60 días sin
+actividad; ese commit mínimo mantiene el addon actualizándose indefinidamente.
+
 ## Estado
 
 ```
@@ -50,11 +54,10 @@ los avisos de títulos que no se pudieron emparejar con TMDB.
 ## Configuración del repositorio
 
 - Secreto `TMDB_API_KEY`: clave v3 de TMDB. Es obligatoria.
-- Pages: el workflow intenta activarlo automáticamente. Si falla, en
-  **Settings → Pages → Build and deployment → Source** elige
+- Pages: **Settings → Pages → Build and deployment → Source** debe estar en
   **GitHub Actions**.
 - El token de GitHub solo se usa para subir el código; el workflow usa el
-  `GITHUB_TOKEN` interno para publicar en Pages.
+  `GITHUB_TOKEN` interno para publicar en Pages y para el latido.
 
 ## Atribución
 
