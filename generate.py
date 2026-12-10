@@ -87,6 +87,8 @@ CHALLENGE_MARKERS = (
 )
 
 RANK_FONT_CANDIDATES = (
+    str(ROOT / "assets" / "Oswald-Variable.ttf"),
+    "/usr/share/fonts/truetype/oswald/Oswald-Regular.ttf",
     str(ROOT / "assets" / "DejaVuSans.ttf"),
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
@@ -166,6 +168,12 @@ def get_rank_font(size: int) -> ImageFont.FreeTypeFont:
     for candidate in RANK_FONT_CANDIDATES:
         if Path(candidate).exists():
             font = ImageFont.truetype(candidate, size)
+            # Oswald es variable; peso 300 conserva el aspecto fino y estilizado.
+            if "Oswald" in Path(candidate).name:
+                try:
+                    font.set_variation_by_axes([300])
+                except (AttributeError, OSError, ValueError):
+                    pass
             RANK_FONT_CACHE[size] = font
             return font
     font = get_font(size)
