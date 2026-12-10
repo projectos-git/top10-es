@@ -1314,5 +1314,35 @@
     "url": "https://www.filmaffinity.com/es/film531334.html",
     "matched_title": "Dragon Ball Super: Beerus",
     "matched_year": 2026
+  },
+  "tt38937897": {
+    "title": "Amor, dulce amor",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1796932267,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt0398808": {
+    "title": "Un puente hacia Terabithia",
+    "year": "2007",
+    "kind": "movie",
+    "checked_at": 1796932278,
+    "rating": 6.3,
+    "url": "https://www.filmaffinity.com/es/film556367.html",
+    "matched_title": "Un puente hacia Terabithia",
+    "matched_year": 2007
+  },
+  "tt32374361": {
+    "title": "Harry Potter: los magos de la repostería",
+    "year": "2024",
+    "kind": "series",
+    "checked_at": 1796932282,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
   }
 }
