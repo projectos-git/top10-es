@@ -337,6 +337,9 @@ def filmaffinity_rating(item_id: str, title: str, year: str, kind: str) -> float
     entry = cache.get(key)
     stale_rating = None
     if isinstance(entry, dict):
+        # Coincidencias verificadas a mano (título distinto en FilmAffinity).
+        if entry.get("pinned"):
+            return entry.get("rating")
         checked = float(entry.get("checked_at") or 0)
         age = now - checked
         ttl = FILMAFFINITY_TTL if entry.get("rating") is not None else FILMAFFINITY_MISS_TTL

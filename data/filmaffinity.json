@@ -510,14 +510,16 @@
     "matched_year": 2023
   },
   "tt32485172": {
-    "title": "Física o química: La nueva generación",
+    "title": "F?sica o qu?mica: La nueva generaci?n",
     "year": "2025",
     "kind": "series",
-    "checked_at": 1796892691,
-    "rating": null,
-    "url": null,
-    "matched_title": null,
-    "matched_year": null
+    "checked_at": 1796893728,
+    "rating": 4.9,
+    "url": "https://www.filmaffinity.com/es/film456395.html",
+    "matched_title": "FoQ. La nueva generaci?n",
+    "matched_year": 2025,
+    "pinned": true,
+    "manual": true
   },
   "tt0413573": {
     "title": "Anatomía de Grey",
@@ -923,11 +925,13 @@
     "title": "Cormoran Strike (C.B. Strike)",
     "year": "2017",
     "kind": "series",
-    "checked_at": 1796892745,
-    "rating": null,
-    "url": null,
-    "matched_title": null,
-    "matched_year": null
+    "checked_at": 1796893728,
+    "rating": 6.8,
+    "url": "https://www.filmaffinity.com/es/film904105.html",
+    "matched_title": "Cormoran Strike",
+    "matched_year": 2017,
+    "pinned": true,
+    "manual": true
   },
   "tt31842126": {
     "title": "The Good Daughter",
@@ -1013,11 +1017,13 @@
     "title": "Obsesion Desconocida",
     "year": "2022",
     "kind": "movie",
-    "checked_at": 1796892757,
-    "rating": null,
-    "url": null,
-    "matched_title": null,
-    "matched_year": null
+    "checked_at": 1796893728,
+    "rating": 5.3,
+    "url": "https://www.filmaffinity.com/es/film707860.html",
+    "matched_title": "Significant Other",
+    "matched_year": 2022,
+    "pinned": true,
+    "manual": true
   },
   "tt25147850": {
     "title": "Rey Marfil",
