@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -28,6 +28,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # GitHub desactiva los workflows programados de repos públicos tras
+      # 60 días sin actividad. Un commit mínimo cada 30 días lo evita.
+      - name: Keep scheduled workflow alive
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          file=.github/heartbeat
+          now=$(date +%s)
+          if [ -f "$file" ]; then last=$(cat "$file"); else last=0; fi
+          if [ $((now - last)) -lt 2592000 ]; then
+            echo "Latido reciente; no hace falta commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '%s\n' "$now" > "$file"
+          git add "$file"
+          git commit -m "Heartbeat [skip ci]"
+          git push
 
       - name: Setup Python
         uses: actions/setup-python@v5
