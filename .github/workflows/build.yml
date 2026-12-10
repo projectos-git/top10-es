@@ -1,0 +1,86 @@
+name: Build Top 10 España
+
+on:
+  schedule:
+    # Cada 3 horas (UTC). España va 1-2 horas por delante.
+    - cron: "17 */3 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Start FlareSolverr
+        run: |
+          docker run -d --name flaresolverr --shm-size=1g \
+            --tmpfs /tmp:size=256M,mode=1777 \
+            -p 127.0.0.1:8191:8191 \
+            -e LOG_LEVEL=info \
+            ghcr.io/flaresolverr/flaresolverr:latest
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8191/ >/dev/null 2>&1; then
+              echo "FlareSolverr listo"
+              exit 0
+            fi
+            if curl -fsS http://127.0.0.1:8191/health >/dev/null 2>&1; then
+              echo "FlareSolverr listo"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "FlareSolverr no arrancó" >&2
+          docker logs flaresolverr || true
+          exit 1
+
+      - name: Generate addon
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          SITE_URL: ${{ format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          PYTHONUNBUFFERED: "1"
+        run: python generate.py
+
+      - name: FlareSolverr logs
+        if: failure()
+        run: docker logs flaresolverr || true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
