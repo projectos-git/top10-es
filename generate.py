@@ -31,7 +31,7 @@ from typing import Any
 import requests
 from bs4 import BeautifulSoup
 from curl_cffi import requests as curl_requests
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -558,57 +558,56 @@ def make_poster(
     if image is None:
         image = placeholder_image(title, platform)
 
-    draw = ImageDraw.Draw(image, "RGBA")
     number = str(rank)
     font_size = 220 if rank < 10 else 180
-    # Número hueco: doble perfil, negro por fuera y blanco por dentro.
-    outer_stroke = 20
-    inner_stroke = 11
+    # Perfil hueco: 8 px de borde negro exterior y 10 px de perfil blanco.
+    black_edge = 18
+    white_edge = 10
+    measure = ImageDraw.Draw(image)
 
     while font_size > 70:
         font = get_font(font_size)
-        box = draw.textbbox((0, 0), number, font=font, stroke_width=outer_stroke)
-        if box[2] - box[0] <= 280:
+        box = measure.textbbox((0, 0), number, font=font)
+        if box[2] - box[0] + black_edge * 2 <= 280:
             break
         font_size -= 10
 
     font = get_font(font_size)
-    box = draw.textbbox((0, 0), number, font=font, stroke_width=outer_stroke)
-    x = 34 - box[0]
-    y = 24 - box[1]
-    width = box[2] - box[0]
-    height = box[3] - box[1]
+    box = measure.textbbox((0, 0), number, font=font)
+    x = 34 + black_edge - box[0]
+    y = 24 + black_edge - box[1]
+    width = box[2] - box[0] + black_edge * 2
 
-    # Sombra suave para despegar el perfil de fondos claros.
-    draw.text(
-        (x + 5, y + 5),
-        number,
-        font=font,
-        fill=(0, 0, 0, 0),
-        stroke_width=outer_stroke + 4,
-        stroke_fill=(0, 0, 0, 150),
-    )
-    # Perfil exterior negro.
-    draw.text(
+    # Capa transparente para dibujar solo los contornos.
+    layer = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    layer_draw = ImageDraw.Draw(layer, "RGBA")
+    layer_draw.text(
         (x, y),
         number,
         font=font,
         fill=(0, 0, 0, 0),
-        stroke_width=outer_stroke,
+        stroke_width=black_edge * 2,
         stroke_fill=(0, 0, 0, 255),
     )
-    # Perfil interior blanco.
-    draw.text(
+    layer_draw.text(
         (x, y),
         number,
         font=font,
         fill=(0, 0, 0, 0),
-        stroke_width=inner_stroke,
+        stroke_width=white_edge * 2,
         stroke_fill=(255, 255, 255, 255),
     )
-    bar_y = y + height + 26
+
+    # Recorta el cuerpo del glifo: el interior queda transparente.
+    glyph_mask = Image.new("L", image.size, 0)
+    ImageDraw.Draw(glyph_mask).text((x, y), number, font=font, fill=255)
+    layer.putalpha(ImageChops.subtract(layer.getchannel("A"), glyph_mask))
+    image = Image.alpha_composite(image.convert("RGBA"), layer).convert("RGB")
+
+    draw = ImageDraw.Draw(image, "RGBA")
+    bar_y = y + box[3] + black_edge + 26
     draw.rounded_rectangle(
-        [x, bar_y, x + min(120, width), bar_y + 9],
+        [34, bar_y, 34 + min(120, width), bar_y + 9],
         radius=4,
         fill=platform["accent"],
     )
