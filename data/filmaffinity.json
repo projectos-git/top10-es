@@ -1384,5 +1384,45 @@
     "url": "https://www.filmaffinity.com/es/film756444.html",
     "matched_title": "Miami Vice - Corrupción en Miami",
     "matched_year": 1984
+  },
+  "tt39396318": {
+    "title": "Permafrost",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797007920,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt3850590": {
+    "title": "Krampus: Maldita Navidad",
+    "year": "2015",
+    "kind": "movie",
+    "checked_at": 1797007925,
+    "rating": 5.0,
+    "url": "https://www.filmaffinity.com/es/film914606.html",
+    "matched_title": "Krampus - Maldita Navidad",
+    "matched_year": 2015
+  },
+  "tt31614143": {
+    "title": "El asesinato de JonBenét Ramsey",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1797007929,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt52075430": {
+    "title": "Ciberestafadores",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1797007934,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
   }
 }
