@@ -1344,5 +1344,45 @@
     "url": null,
     "matched_title": null,
     "matched_year": null
+  },
+  "tt0848228": {
+    "title": "Vengadores",
+    "year": "2012",
+    "kind": "movie",
+    "checked_at": 1796986730,
+    "rating": 6.9,
+    "url": "https://www.filmaffinity.com/es/film353018.html",
+    "matched_title": "Los Vengadores",
+    "matched_year": 2012
+  },
+  "tt22302170": {
+    "title": "Esta navidad",
+    "year": "2022",
+    "kind": "movie",
+    "checked_at": 1796986744,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt8368294": {
+    "title": "Hermanos de sangre",
+    "year": "2021",
+    "kind": "movie",
+    "checked_at": 1796986749,
+    "rating": 4.6,
+    "url": "https://www.filmaffinity.com/es/film958130.html",
+    "matched_title": "Hermanos de sangre",
+    "matched_year": 2020
+  },
+  "tt0086759": {
+    "title": "Corrupción en Miami",
+    "year": "1984",
+    "kind": "series",
+    "checked_at": 1796986754,
+    "rating": 6.0,
+    "url": "https://www.filmaffinity.com/es/film756444.html",
+    "matched_title": "Miami Vice - Corrupción en Miami",
+    "matched_year": 1984
   }
 }
