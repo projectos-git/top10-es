@@ -1424,5 +1424,115 @@
     "url": null,
     "matched_title": null,
     "matched_year": null
+  },
+  "tt0417741": {
+    "title": "Harry Potter y el misterio del príncipe",
+    "year": "2009",
+    "kind": "movie",
+    "checked_at": 1797071883,
+    "rating": 6.4,
+    "url": "https://www.filmaffinity.com/es/film570442.html",
+    "matched_title": "Harry Potter y el misterio del príncipe",
+    "matched_year": 2009
+  },
+  "tt53139752": {
+    "title": "Un equipo llamado España: Campeones del mundo 2026",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1797071887,
+    "rating": 7.2,
+    "url": "https://www.filmaffinity.com/es/film799218.html",
+    "matched_title": "Un equipo llamado España: Campeones del mundo 2026",
+    "matched_year": 2026
+  },
+  "tt13196080": {
+    "title": "Tokyo Revengers",
+    "year": "2021",
+    "kind": "series",
+    "checked_at": 1797071898,
+    "rating": 7.0,
+    "url": "https://www.filmaffinity.com/es/film787723.html",
+    "matched_title": "Tokyo Revengers",
+    "matched_year": 2021
+  },
+  "tt37063558": {
+    "title": "R.J. Decker",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1797071903,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt52101992": {
+    "title": "TIMBERLAKE",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1797071912,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt32588798": {
+    "title": "Prácticamente magia 2",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797071918,
+    "rating": 5.0,
+    "url": "https://www.filmaffinity.com/es/film711879.html",
+    "matched_title": "Prácticamente magia 2",
+    "matched_year": 2026
+  },
+  "tt0120791": {
+    "title": "Prácticamente magia",
+    "year": "1998",
+    "kind": "movie",
+    "checked_at": 1797071923,
+    "rating": 5.2,
+    "url": "https://www.filmaffinity.com/es/film346322.html",
+    "matched_title": "Prácticamente magia",
+    "matched_year": 1998
+  },
+  "tt1670345": {
+    "title": "Ahora me ves…",
+    "year": "2013",
+    "kind": "movie",
+    "checked_at": 1797071927,
+    "rating": 6.0,
+    "url": "https://www.filmaffinity.com/es/film422000.html",
+    "matched_title": "Ahora me ves...",
+    "matched_year": 2013
+  },
+  "tt39316472": {
+    "title": "Jackass: Lo mejor para el final",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797071934,
+    "rating": 5.3,
+    "url": "https://www.filmaffinity.com/es/film775209.html",
+    "matched_title": "Jackass: Lo mejor para el final",
+    "matched_year": 2026
+  },
+  "tt36591529": {
+    "title": "Todo lo que no vemos",
+    "year": "2025",
+    "kind": "movie",
+    "checked_at": 1797071938,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt32159809": {
+    "title": "The Paper",
+    "year": "2025",
+    "kind": "series",
+    "checked_at": 1797071947,
+    "rating": 6.2,
+    "url": "https://www.filmaffinity.com/es/film308051.html",
+    "matched_title": "The Paper",
+    "matched_year": 2025
   }
 }
