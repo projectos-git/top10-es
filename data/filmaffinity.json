@@ -1534,5 +1534,45 @@
     "url": "https://www.filmaffinity.com/es/film308051.html",
     "matched_title": "The Paper",
     "matched_year": 2025
+  },
+  "tt38973703": {
+    "title": "En nombre de otro",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797092872,
+    "rating": 6.8,
+    "url": "https://www.filmaffinity.com/es/film737021.html",
+    "matched_title": "En nombre de otro",
+    "matched_year": 2026
+  },
+  "tt37593192": {
+    "title": "Un mal día",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797092876,
+    "rating": 5.2,
+    "url": "https://www.filmaffinity.com/es/film930954.html",
+    "matched_title": "Un mal día",
+    "matched_year": 2026
+  },
+  "tt13320622": {
+    "title": "La ciudad perdida",
+    "year": "2022",
+    "kind": "movie",
+    "checked_at": 1797092880,
+    "rating": 5.0,
+    "url": "https://www.filmaffinity.com/es/film665747.html",
+    "matched_title": "La ciudad perdida",
+    "matched_year": 2022
+  },
+  "series:tyson fury vs anthony joshua:": {
+    "title": "Tyson Fury vs. Anthony Joshua",
+    "year": "",
+    "kind": "series",
+    "checked_at": 1797092885,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
   }
 }
