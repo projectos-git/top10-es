@@ -1389,11 +1389,11 @@
     "title": "Permafrost",
     "year": "2026",
     "kind": "movie",
-    "checked_at": 1797007920,
-    "rating": null,
-    "url": null,
-    "matched_title": null,
-    "matched_year": null
+    "checked_at": 1797267430,
+    "rating": 5.0,
+    "url": "https://www.filmaffinity.com/es/film473274.html",
+    "matched_title": "Permafrost",
+    "matched_year": 2026
   },
   "tt3850590": {
     "title": "Krampus: Maldita Navidad",
@@ -1409,17 +1409,17 @@
     "title": "El asesinato de JonBenét Ramsey",
     "year": "2026",
     "kind": "series",
-    "checked_at": 1797007929,
-    "rating": null,
-    "url": null,
-    "matched_title": null,
-    "matched_year": null
+    "checked_at": 1797267439,
+    "rating": 6.1,
+    "url": "https://www.filmaffinity.com/es/film968325.html",
+    "matched_title": "El asesinato de JonBenét Ramsey",
+    "matched_year": 2026
   },
   "tt52075430": {
     "title": "Ciberestafadores",
     "year": "2026",
     "kind": "series",
-    "checked_at": 1797007934,
+    "checked_at": 1797267443,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -1644,5 +1644,15 @@
     "url": null,
     "matched_title": null,
     "matched_year": null
+  },
+  "tt0112857": {
+    "title": "El demonio vestido de azul",
+    "year": "1995",
+    "kind": "movie",
+    "checked_at": 1797267435,
+    "rating": 5.9,
+    "url": "https://www.filmaffinity.com/es/film654426.html",
+    "matched_title": "El demonio vestido de azul",
+    "matched_year": 1995
   }
 }
