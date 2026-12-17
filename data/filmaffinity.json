@@ -1754,5 +1754,45 @@
     "url": null,
     "matched_title": null,
     "matched_year": null
+  },
+  "tt6263850": {
+    "title": "Deadpool y Lobezno",
+    "year": "2024",
+    "kind": "movie",
+    "checked_at": 1797513562,
+    "rating": 6.6,
+    "url": "https://www.filmaffinity.com/es/film202500.html",
+    "matched_title": "Deadpool y Lobezno",
+    "matched_year": 2024
+  },
+  "tt9419884": {
+    "title": "Doctor Strange en el multiverso de la locura",
+    "year": "2022",
+    "kind": "movie",
+    "checked_at": 1797513566,
+    "rating": 6.4,
+    "url": "https://www.filmaffinity.com/es/film563654.html",
+    "matched_title": "Doctor Strange en el multiverso de la locura",
+    "matched_year": 2022
+  },
+  "tt9376612": {
+    "title": "Shang-Chi y la leyenda de los Diez Anillos",
+    "year": "2021",
+    "kind": "movie",
+    "checked_at": 1797513569,
+    "rating": 6.1,
+    "url": "https://www.filmaffinity.com/es/film404534.html",
+    "matched_title": "Shang-Chi y la leyenda de los diez anillos",
+    "matched_year": 2021
+  },
+  "tt26744818": {
+    "title": "Un amor",
+    "year": "2023",
+    "kind": "movie",
+    "checked_at": 1797513588,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
   }
 }
