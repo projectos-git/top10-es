@@ -1794,5 +1794,35 @@
     "url": null,
     "matched_title": null,
     "matched_year": null
+  },
+  "tt38884617": {
+    "title": "Dulce Destino",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797522994,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt51547873": {
+    "title": "A Deadly Affair: The Pamela Smart Story",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797522998,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt28288478": {
+    "title": "La jaula",
+    "year": "2024",
+    "kind": "series",
+    "checked_at": 1797523004,
+    "rating": 5.6,
+    "url": "https://www.filmaffinity.com/es/film635425.html",
+    "matched_title": "La jaula",
+    "matched_year": 2024
   }
 }
