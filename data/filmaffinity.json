@@ -1864,5 +1864,35 @@
     "url": "https://www.filmaffinity.com/es/film324625.html",
     "matched_title": "Session 9",
     "matched_year": 2001
+  },
+  "tt9603208": {
+    "title": "Misión: Imposible - Sentencia final",
+    "year": "2025",
+    "kind": "movie",
+    "checked_at": 1797620729,
+    "rating": 6.5,
+    "url": "https://www.filmaffinity.com/es/film923082.html",
+    "matched_title": "Misión imposible: Sentencia final",
+    "matched_year": 2025
+  },
+  "tt45862036": {
+    "title": "Otras vacaciones desastrosas",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797620734,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt39973316": {
+    "title": "Hasta verlo con los ojos",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1797620740,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
   }
 }
