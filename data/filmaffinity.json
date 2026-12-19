@@ -363,7 +363,7 @@
     "title": "Love is in the Air",
     "year": "2020",
     "kind": "series",
-    "checked_at": 1797427099,
+    "checked_at": 1797695370,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -1129,7 +1129,7 @@
     "title": "The F Ward",
     "year": "2026",
     "kind": "series",
-    "checked_at": 1797427124,
+    "checked_at": 1797695400,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -1159,7 +1159,7 @@
     "title": "Star Trek: Short Treks",
     "year": "2018",
     "kind": "series",
-    "checked_at": 1797427128,
+    "checked_at": 1797695404,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -1699,7 +1699,7 @@
     "title": "Scorpion",
     "year": "2007",
     "kind": "movie",
-    "checked_at": 1797427085,
+    "checked_at": 1797695361,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -1934,5 +1934,45 @@
     "url": "https://www.filmaffinity.com/es/film784258.html",
     "matched_title": "La ambición de los Savage",
     "matched_year": 2026
+  },
+  "tt39379537": {
+    "title": "Felicidades",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797695344,
+    "rating": 3.9,
+    "url": "https://www.filmaffinity.com/es/film507609.html",
+    "matched_title": "Felicidades",
+    "matched_year": 2026
+  },
+  "tt18270542": {
+    "title": "Ray Gunn",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797695348,
+    "rating": 7.3,
+    "url": "https://www.filmaffinity.com/es/film276777.html",
+    "matched_title": "Ray Gunn",
+    "matched_year": 2026
+  },
+  "tt43659288": {
+    "title": "Más allá de la sociedad",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1797695351,
+    "rating": 6.8,
+    "url": "https://www.filmaffinity.com/es/film172223.html",
+    "matched_title": "Más allá de la sociedad",
+    "matched_year": 2026
+  },
+  "tt15399640": {
+    "title": "Hombres de Ley: Bass Reeves",
+    "year": "2023",
+    "kind": "series",
+    "checked_at": 1797695356,
+    "rating": 6.4,
+    "url": "https://www.filmaffinity.com/es/film654525.html",
+    "matched_title": "Hombres de Ley: Bass Reeves",
+    "matched_year": 2023
   }
 }
