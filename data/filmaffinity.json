@@ -1459,7 +1459,7 @@
     "title": "R.J. Decker",
     "year": "2026",
     "kind": "series",
-    "checked_at": 1797071903,
+    "checked_at": 1797685474,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -1894,5 +1894,45 @@
     "url": null,
     "matched_title": null,
     "matched_year": null
+  },
+  "tt32321803": {
+    "title": "Territorio salvaje",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797685461,
+    "rating": 5.1,
+    "url": "https://www.filmaffinity.com/es/film847012.html",
+    "matched_title": "Territorio salvaje",
+    "matched_year": 2026
+  },
+  "tt13189134": {
+    "title": "LOL: Si te ríes, pierdes",
+    "year": "2021",
+    "kind": "series",
+    "checked_at": 1797685466,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt1951266": {
+    "title": "Los Juegos del Hambre: Sinsajo - Parte 2",
+    "year": "2015",
+    "kind": "movie",
+    "checked_at": 1797685483,
+    "rating": 5.6,
+    "url": "https://www.filmaffinity.com/es/film272141.html",
+    "matched_title": "Los juegos del hambre: Sinsajo. Parte 2",
+    "matched_year": 2015
+  },
+  "tt31349852": {
+    "title": "La ambición de los Savage",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797685489,
+    "rating": 5.8,
+    "url": "https://www.filmaffinity.com/es/film784258.html",
+    "matched_title": "La ambición de los Savage",
+    "matched_year": 2026
   }
 }
