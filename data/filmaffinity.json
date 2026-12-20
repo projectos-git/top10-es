@@ -1799,17 +1799,17 @@
     "title": "Dulce Destino",
     "year": "2026",
     "kind": "movie",
-    "checked_at": 1797522994,
-    "rating": null,
-    "url": null,
-    "matched_title": null,
-    "matched_year": null
+    "checked_at": 1797793387,
+    "rating": 5.3,
+    "url": "https://www.filmaffinity.com/es/film934647.html",
+    "matched_title": "Dulce destino",
+    "matched_year": 2026
   },
   "tt51547873": {
     "title": "A Deadly Affair: The Pamela Smart Story",
     "year": "2026",
     "kind": "movie",
-    "checked_at": 1797522998,
+    "checked_at": 1797793397,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -2004,5 +2004,25 @@
     "url": null,
     "matched_title": null,
     "matched_year": null
+  },
+  "tt30144839": {
+    "title": "Una batalla tras otra",
+    "year": "2025",
+    "kind": "movie",
+    "checked_at": 1797793391,
+    "rating": 6.9,
+    "url": "https://www.filmaffinity.com/es/film910030.html",
+    "matched_title": "Una batalla tras otra",
+    "matched_year": 2025
+  },
+  "tt21994560": {
+    "title": "Entre tierras",
+    "year": "2023",
+    "kind": "series",
+    "checked_at": 1797793403,
+    "rating": 5.9,
+    "url": "https://www.filmaffinity.com/es/film584132.html",
+    "matched_title": "Entre tierras",
+    "matched_year": 2023
   }
 }
