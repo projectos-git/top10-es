@@ -1679,7 +1679,7 @@
     "title": "La fiebre del oro",
     "year": "2010",
     "kind": "series",
-    "checked_at": 1797343430,
+    "checked_at": 1797848285,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -2024,5 +2024,25 @@
     "url": "https://www.filmaffinity.com/es/film584132.html",
     "matched_title": "Entre tierras",
     "matched_year": 2023
+  },
+  "tt27497448": {
+    "title": "El caballero de los Siete Reinos",
+    "year": "2026",
+    "kind": "series",
+    "checked_at": 1797848289,
+    "rating": 7.6,
+    "url": "https://www.filmaffinity.com/es/film555260.html",
+    "matched_title": "El caballero de los Siete Reinos",
+    "matched_year": 2026
+  },
+  "tt7374950": {
+    "title": "Unas vacaciones en invierno",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1797848293,
+    "rating": 5.2,
+    "url": "https://www.filmaffinity.com/es/film205660.html",
+    "matched_title": "Unas vacaciones en invierno",
+    "matched_year": 2026
   }
 }
