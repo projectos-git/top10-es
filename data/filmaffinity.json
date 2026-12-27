@@ -313,7 +313,7 @@
     "title": "El Señor de los Anillos: Los Anillos de Poder",
     "year": "2022",
     "kind": "series",
-    "checked_at": 1796892663,
+    "checked_at": 1798386741,
     "rating": 5.7,
     "url": "https://www.filmaffinity.com/es/film622579.html",
     "matched_title": "El señor de los anillos: Los anillos de poder",
@@ -333,8 +333,8 @@
     "title": "Blade Runner 2099",
     "year": "2026",
     "kind": "series",
-    "checked_at": 1796892665,
-    "rating": 6.3,
+    "checked_at": 1798386749,
+    "rating": 6.4,
     "url": "https://www.filmaffinity.com/es/film775031.html",
     "matched_title": "Blade Runner 2099",
     "matched_year": 2026
@@ -363,7 +363,7 @@
     "title": "Love is in the Air",
     "year": "2020",
     "kind": "series",
-    "checked_at": 1797695370,
+    "checked_at": 1798386745,
     "rating": null,
     "url": null,
     "matched_title": null,
@@ -1439,8 +1439,8 @@
     "title": "Un equipo llamado España: Campeones del mundo 2026",
     "year": "2026",
     "kind": "series",
-    "checked_at": 1797071887,
-    "rating": 7.2,
+    "checked_at": 1798386738,
+    "rating": 7.1,
     "url": "https://www.filmaffinity.com/es/film799218.html",
     "matched_title": "Un equipo llamado España: Campeones del mundo 2026",
     "matched_year": 2026
@@ -1539,8 +1539,8 @@
     "title": "En nombre de otro",
     "year": "2026",
     "kind": "movie",
-    "checked_at": 1797092872,
-    "rating": 6.8,
+    "checked_at": 1798386713,
+    "rating": 6.6,
     "url": "https://www.filmaffinity.com/es/film737021.html",
     "matched_title": "En nombre de otro",
     "matched_year": 2026
@@ -1549,8 +1549,8 @@
     "title": "Un mal día",
     "year": "2026",
     "kind": "movie",
-    "checked_at": 1797092876,
-    "rating": 5.2,
+    "checked_at": 1798386719,
+    "rating": 4.7,
     "url": "https://www.filmaffinity.com/es/film930954.html",
     "matched_title": "Un mal día",
     "matched_year": 2026
@@ -2124,5 +2124,65 @@
     "url": "https://www.filmaffinity.com/es/film355744.html",
     "matched_title": "Matlock",
     "matched_year": 2024
+  },
+  "tt37076898": {
+    "title": "Enjambre",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1798386716,
+    "rating": 5.6,
+    "url": "https://www.filmaffinity.com/es/film452324.html",
+    "matched_title": "Enjambre",
+    "matched_year": 2026
+  },
+  "tt38958590": {
+    "title": "Misiones cruzadas 2",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1798386722,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
+  },
+  "tt39384188": {
+    "title": "La venganza",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1798386726,
+    "rating": 4.3,
+    "url": "https://www.filmaffinity.com/es/film513822.html",
+    "matched_title": "La venganza",
+    "matched_year": 2026
+  },
+  "tt53974306": {
+    "title": "Amazon Music presents: ROSALÍA, The LUX Tour - Live from Miami",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1798386731,
+    "rating": 8.3,
+    "url": "https://www.filmaffinity.com/es/film793582.html",
+    "matched_title": "Rosalía, The LUX Tour - Live from Miami",
+    "matched_year": 2026
+  },
+  "tt27681354": {
+    "title": "En la zona gris",
+    "year": "2026",
+    "kind": "movie",
+    "checked_at": 1798386735,
+    "rating": 5.3,
+    "url": "https://www.filmaffinity.com/es/film867136.html",
+    "matched_title": "En la zona gris",
+    "matched_year": 2026
+  },
+  "tt4370528": {
+    "title": "The Five",
+    "year": "2016",
+    "kind": "series",
+    "checked_at": 1798386752,
+    "rating": null,
+    "url": null,
+    "matched_title": null,
+    "matched_year": null
   }
 }
